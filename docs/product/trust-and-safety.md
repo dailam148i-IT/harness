@@ -9,6 +9,9 @@ policy review, evidence requirements, risk signals, takedowns, fraud handling,
 and audit evidence. This domain is mandatory because the catalog may include
 software source code and access-based digital goods.
 
+The current MVP blocks the suspended access-product fixture from sale and shows
+it only in the admin policy queue.
+
 ## Core Entities And Fields
 
 A product policy profile has an opaque identifier, product reference, product

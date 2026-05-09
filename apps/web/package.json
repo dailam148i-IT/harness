@@ -1,0 +1,27 @@
+{
+  "name": "@launchcart/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cross-env NEXT_PUBLIC_API_URL=http://127.0.0.1:3001/api next dev -H 127.0.0.1 -p 3000",
+    "start": "cross-env NEXT_PUBLIC_API_URL=http://127.0.0.1:3001/api next start -H 127.0.0.1 -p 3000",
+    "build": "cross-env NEXT_PUBLIC_API_URL=http://127.0.0.1:3001/api next build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "next": "^16.1.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.1",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "jsdom": "^27.3.0",
+    "vitest": "^4.1.5"
+  }
+}

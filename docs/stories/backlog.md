@@ -10,7 +10,7 @@ the work is selected or when a product decision needs a durable place to land.
 
 | Epic | Description | Status |
 | --- | --- | --- |
-| E00 MVP Storefront | Working React/Vite MVP for catalog, product detail, sandbox checkout, fulfillment, customer library, admin operations, and audit visibility. | implemented |
+| E00 MVP Storefront | Working Next.js/NestJS/PostgreSQL MVP for catalog, product detail, sandbox checkout, fulfillment, customer library, admin operations, and audit visibility. | implemented |
 | E01 Catalog Foundation | Product listings, product detail pages, categories, tags, pricing, inventory states, and product policy metadata for digital goods. | unsliced |
 | E02 Customer Identity and Orders | Customer registration, login, profile basics, order history, and secure access to purchased items. | unsliced |
 | E03 Checkout and Payment Lifecycle | Checkout, payment confirmation, failure handling, receipts, refunds, and payment-provider webhook behavior. | unsliced |

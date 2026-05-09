@@ -9,8 +9,10 @@ pays for it, receives a receipt, and enters refund or dispute handling. It
 covers checkout sessions, orders, order items, payments, refunds, receipts, and
 payment provider events.
 
-The current MVP uses sandbox checkout only. A button confirms a local paid
-order; no real payment provider, card handling, or webhook is called.
+The current MVP uses sandbox checkout only. A button calls the NestJS API,
+creates a PostgreSQL order, marks payment as paid, creates fulfillment records,
+and writes audit events. No real payment provider, card handling, or webhook is
+called.
 
 ## Core Entities And Fields
 

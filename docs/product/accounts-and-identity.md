@@ -8,9 +8,9 @@ The accounts and identity domain defines customer identity, admin identity,
 sessions, account status, roles, and access to purchased digital products. It
 does not select a specific authentication framework.
 
-The current MVP does not implement production authentication. It uses a
-customer email during checkout and exposes the admin console inside the same
-browser app for local validation.
+The current MVP does not implement production authentication. It uses seeded
+demo customer and admin accounts, hashed demo passwords, JWT access tokens, and
+role checks to prove the customer/admin boundary.
 
 ## Core Entities And Fields
 
@@ -106,8 +106,8 @@ account deletion.
 
 ## Known Missing Information
 
-The MVP captures a customer email during checkout. Production guest checkout is
-not decided.
+The MVP uses `buyer@example.com` and `admin@launchcart.test` as seeded demo
+accounts. Production guest checkout is not decided.
 
 Email verification requirements are not decided.
 

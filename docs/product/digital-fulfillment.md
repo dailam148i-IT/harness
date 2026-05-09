@@ -9,9 +9,9 @@ available to the buyer after payment. It covers file downloads, source bundles,
 license keys, legally transferable access credentials, delivery grants,
 redelivery, revocation, and fulfillment audit records.
 
-The current MVP creates browser-local fulfillment records after sandbox
-payment. These records prove workflow behavior but are not production delivery
-or secret storage.
+The current MVP creates PostgreSQL fulfillment records after sandbox payment.
+These records prove workflow behavior and customer access visibility, but they
+are not production delivery or secret storage.
 
 ## Core Entities And Fields
 
@@ -134,8 +134,8 @@ version they purchased.
 
 ## Known Missing Information
 
-The MVP displays a seven-day local access window. Production download
-expiration rules are not decided.
+The MVP stores a seven-day access window in PostgreSQL fulfillment records.
+Production download expiration rules are not decided.
 
 Maximum download count is not decided.
 

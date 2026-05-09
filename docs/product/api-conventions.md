@@ -5,11 +5,11 @@ Source: `docs/spec-intake-digital-products-storefront.md`
 ## Domain
 
 The API conventions domain defines product-level interface expectations for
-future APIs and webhooks. This document does not define endpoints, request
-schemas, response schemas, controllers, routes, or implementation code.
+APIs and future webhooks. This document does not define full endpoint schemas,
+provider payloads, or implementation code.
 
-The purpose is to keep future interface work consistent once a stack and first
-implementation slice are selected.
+The current MVP exposes JSON REST endpoints under `/api` through NestJS. The
+purpose is to keep future interface work consistent as the API grows.
 
 ## Core Interface Entities And Fields
 
@@ -44,13 +44,13 @@ entity reference, action, result, and timestamp.
 Unknown input must be parsed and validated at the boundary before it affects
 product state.
 
-Future APIs must not expose internal database identifiers if those identifiers
+APIs must not expose internal database identifiers if those identifiers
 are not intended for customers or external clients.
 
-Future APIs must return stable error categories for common customer and admin
+APIs must return stable error categories for common customer and admin
 failures.
 
-Future APIs must distinguish authorization failures from missing resources only
+APIs must distinguish authorization failures from missing resources only
 when doing so does not leak private information.
 
 Payment webhook handling must be idempotent.
@@ -58,9 +58,9 @@ Payment webhook handling must be idempotent.
 Any future operation that can create an order, payment, refund, fulfillment, or
 admin state change must have an idempotency strategy.
 
-Future paginated list behavior must have deterministic ordering.
+Paginated list behavior must have deterministic ordering.
 
-Future API responses must not expose credential secrets, payment secrets,
+API responses must not expose credential secrets, payment secrets,
 provider secrets, or internal risk evidence.
 
 Every request that changes business state must be traceable through logs or
@@ -68,7 +68,7 @@ audit records.
 
 ## Not In Scope
 
-Endpoint paths are not defined in this document.
+Complete endpoint paths are not defined in this document.
 
 Request and response schemas are not defined in this document.
 
@@ -96,11 +96,13 @@ Pagination may change while products are being published or hidden.
 
 ## Known Missing Information
 
-The API style is not selected.
+The current MVP uses JSON REST through NestJS.
 
-The authentication strategy is not selected.
+The current MVP uses demo JWT bearer authentication. Production authentication
+is not selected.
 
-The first set of endpoints is not selected.
+The first endpoint set covers auth login, product reads, checkout, customer
+orders, and admin summaries/lists.
 
 The error code catalog is not written.
 

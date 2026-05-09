@@ -2,8 +2,7 @@
 
 This file maps product behavior to proof.
 
-No product behavior has been defined or implemented yet. Do not mark a row
-implemented until tests or validation evidence exist.
+Do not mark a row implemented until tests or validation evidence exist.
 
 ## Status Values
 
@@ -19,7 +18,8 @@ implemented until tests or validation evidence exist.
 
 | Story | Contract | Unit | Integration | E2E | Platform | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `US-001 End-to-End MVP` | Catalog, product detail, sandbox checkout, local fulfillment, customer library, admin operations, and local audit visibility | yes | n/a | yes | yes | implemented | `npm run build`, `npm run test`, `npm run test:e2e`, `docs/reports/storefront-desktop.png`, `docs/reports/storefront-mobile.png` |
+| `US-001 End-to-End MVP` | Catalog, product detail, sandbox checkout, local fulfillment, customer library, admin operations, and local audit visibility | yes | n/a | yes | yes | retired | Replaced by `US-002 Next/Nest Platform` |
+| `US-002 Next/Nest Platform` | Next.js storefront, NestJS API, PostgreSQL catalog/orders/fulfillment/audit, demo auth roles, admin policy queue, RitoKey-inspired original UI | yes | yes | yes | yes | implemented | `npm run test:release` on 2026-05-10 |
 
 ## Evidence Rules
 

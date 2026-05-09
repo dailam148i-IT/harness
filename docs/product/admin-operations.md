@@ -8,6 +8,10 @@ The admin operations domain defines the internal workflows used to manage
 products, orders, fulfillment exceptions, refunds, support notes, policy review,
 and operational visibility.
 
+The current MVP exposes a demo admin console backed by NestJS admin endpoints.
+It can inspect order history, fulfillment counts, policy queue items, revenue
+summary, and persisted audit events.
+
 ## Core Entities And Fields
 
 An admin user has an opaque identifier, email address, role assignments, account

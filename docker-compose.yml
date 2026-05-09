@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: launchcart-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: launchcart
+      POSTGRES_PASSWORD: launchcart
+      POSTGRES_DB: launchcart
+    ports:
+      - "5432:5432"
+    volumes:
+      - launchcart-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U launchcart -d launchcart"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  launchcart-postgres-data:

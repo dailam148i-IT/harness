@@ -1,10 +1,11 @@
 # Architecture
 
-The current MVP stack is React + Vite + TypeScript, selected in
-`docs/decisions/0004-react-vite-local-mvp.md`.
+The current MVP stack is Next.js + NestJS + PostgreSQL + Prisma, selected in
+`docs/decisions/0005-nextjs-nestjs-postgres-platform.md`.
 
-The MVP is a client-rendered browser application with browser-local state. It
-proves the product workflow but is not the production backend architecture.
+The earlier React/Vite local MVP is recorded in
+`docs/decisions/0004-react-vite-local-mvp.md`. The active platform now uses a
+separate frontend/backend boundary and database-backed product state.
 
 ## Discovery Before Shape
 
@@ -28,12 +29,23 @@ Product surfaces:
 - Browser customer library.
 - Browser admin console.
 
+Repository layout:
+
+- `apps/web` contains the Next.js storefront, product detail, account, and
+  admin UI.
+- `apps/api` contains the NestJS modules for auth, products, orders, admin, and
+  Prisma access.
+- `apps/api/prisma` contains the PostgreSQL schema, migration, and seed data.
+- `docker-compose.yml` defines the local PostgreSQL service.
+
 Runtime stack:
 
-- React.
-- Vite.
+- Next.js App Router.
+- NestJS.
 - TypeScript.
-- Browser local storage for MVP state only.
+- PostgreSQL through Docker Compose.
+- Prisma schema, migrations, generated client, and seed data.
+- Demo JWT authentication with customer and admin roles.
 
 Core domains:
 
@@ -50,12 +62,18 @@ Boundary inputs:
 
 - Search text.
 - Category filters.
-- Customer email entered during checkout.
-- Admin actions inside the local console.
-- Browser local storage state.
+- Login email and password.
+- Bearer tokens.
+- Checkout requests.
+- Admin API actions.
+- Prisma seed and migration inputs.
+- Environment configuration.
 
 Validation ladder:
 
+- `docker compose up -d postgres`
+- `npm run db:migrate`
+- `npm run db:seed`
 - `npm run build`
 - `npm run test`
 - `npm run test:e2e`
@@ -64,10 +82,10 @@ Validation ladder:
 
 ## MVP Limits
 
-The MVP does not include production authentication, real authorization
-enforcement, server logs, payment provider integration, webhook handling,
-database persistence, object storage, email delivery, tax calculation, or
-secret management.
+The MVP includes demo authentication and role enforcement, but it does not
+include production session policy, real payment provider integration, webhook
+handling, object storage, email delivery, tax calculation, rate limiting,
+production observability, or secret management.
 
 Those concerns require later high-risk stories before production launch.
 

@@ -1,0 +1,242 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  LOCKED
+  SUSPENDED
+  DELETED
+  PENDING_REVIEW
+}
+
+enum ProductType {
+  SOURCE_PACKAGE
+  TEMPLATE
+  PLUGIN
+  LICENSE_KEY
+  ACCESS_PRODUCT
+  DOCUMENTATION_BUNDLE
+  CONFIGURATION_PACK
+}
+
+enum VisibilityStatus {
+  DRAFT
+  REVIEW
+  PUBLISHED
+  HIDDEN
+  ARCHIVED
+  REMOVED
+}
+
+enum AvailabilityStatus {
+  AVAILABLE
+  SOLD_OUT
+  COMING_SOON
+  PAUSED
+  DISCONTINUED
+}
+
+enum PolicyStatus {
+  UNREVIEWED
+  APPROVED
+  NEEDS_CHANGES
+  REJECTED
+  SUSPENDED
+  TAKEDOWN
+}
+
+enum FulfillmentMethod {
+  FILE_DOWNLOAD
+  SOURCE_BUNDLE
+  LICENSE_KEY
+  ACCESS_CREDENTIAL
+  EXTERNAL_INSTRUCTION
+  MANUAL_FULFILLMENT
+}
+
+enum PaymentState {
+  UNPAID
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+  DISPUTED
+  CHARGEBACK
+}
+
+enum FulfillmentState {
+  NOT_STARTED
+  PENDING
+  FULFILLED
+  PARTIALLY_FULFILLED
+  MANUAL_REVIEW
+  REVOKED
+  FAILED
+}
+
+enum RefundState {
+  NOT_REQUESTED
+  REQUESTED
+  APPROVED
+  REJECTED
+  PROCESSING
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum AuditActor {
+  CUSTOMER
+  ADMIN
+  SYSTEM
+}
+
+enum AuditTarget {
+  PRODUCT
+  ORDER
+  FULFILLMENT
+  SUPPORT
+  CHECKOUT
+  AUTH
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  passwordHash String
+  role         UserRole      @default(CUSTOMER)
+  status       AccountStatus @default(ACTIVE)
+  displayName  String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  orders       Order[]
+  auditEvents  AuditEvent[]
+  supportNotes SupportNote[]
+}
+
+model Product {
+  id                     String             @id @default(cuid())
+  slug                   String             @unique
+  title                  String
+  summary                String
+  description            String
+  type                   ProductType
+  priceCents             Int
+  currency               String             @default("VND")
+  compareAtPriceCents    Int?
+  visibility             VisibilityStatus   @default(DRAFT)
+  availability           AvailabilityStatus @default(AVAILABLE)
+  policyStatus           PolicyStatus       @default(UNREVIEWED)
+  fulfillmentMethod      FulfillmentMethod
+  categories             String[]
+  tags                   String[]
+  image                  String
+  version                String
+  releaseNotes           String
+  dependencyRequirements String
+  supportTerms           String
+  included               String[]
+  riskNote               String?
+  soldCount              Int                @default(0)
+  rating                 Float              @default(4.8)
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+
+  orderItems             OrderItem[]
+}
+
+model Order {
+  id                String            @id @default(cuid())
+  userId            String
+  customerEmail     String
+  totalCents        Int
+  currency          String            @default("VND")
+  paymentState      PaymentState      @default(UNPAID)
+  fulfillmentState  FulfillmentState  @default(NOT_STARTED)
+  refundState       RefundState       @default(NOT_REQUESTED)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  user              User              @relation(fields: [userId], references: [id])
+  items             OrderItem[]
+  fulfillments      FulfillmentRecord[]
+  auditEvents       AuditEvent[]
+  supportNotes      SupportNote[]
+}
+
+model OrderItem {
+  id                String           @id @default(cuid())
+  orderId           String
+  productId         String
+  productTitle      String
+  productType       ProductType
+  quantity          Int              @default(1)
+  unitPriceCents    Int
+  currency          String           @default("VND")
+  fulfillmentState  FulfillmentState @default(NOT_STARTED)
+  policySnapshot    PolicyStatus
+
+  order             Order            @relation(fields: [orderId], references: [id])
+  product           Product          @relation(fields: [productId], references: [id])
+  fulfillments      FulfillmentRecord[]
+}
+
+model FulfillmentRecord {
+  id               String            @id @default(cuid())
+  orderId          String
+  orderItemId      String
+  userId           String
+  customerEmail    String
+  productId        String
+  method           FulfillmentMethod
+  state            FulfillmentState  @default(PENDING)
+  accessLabel      String
+  accessValue      String
+  expiresAt        DateTime
+  deliveryAttempts Int               @default(1)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  order            Order             @relation(fields: [orderId], references: [id])
+  orderItem        OrderItem         @relation(fields: [orderItemId], references: [id])
+}
+
+model AuditEvent {
+  id         String      @id @default(cuid())
+  actor      AuditActor
+  action     String
+  targetType AuditTarget
+  targetId   String
+  message    String
+  userId     String?
+  orderId    String?
+  createdAt  DateTime    @default(now())
+
+  user       User?       @relation(fields: [userId], references: [id])
+  order      Order?      @relation(fields: [orderId], references: [id])
+}
+
+model SupportNote {
+  id            String   @id @default(cuid())
+  customerEmail String
+  orderId       String?
+  authorId      String?
+  visibility    String   @default("internal")
+  note          String
+  createdAt     DateTime @default(now())
+
+  order         Order?   @relation(fields: [orderId], references: [id])
+  author        User?    @relation(fields: [authorId], references: [id])
+}

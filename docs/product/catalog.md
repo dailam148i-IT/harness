@@ -9,6 +9,9 @@ needed to sell digital goods. It covers product identity, categorization,
 pricing, visibility, policy status, product assets, product versions, and
 availability.
 
+The current MVP stores catalog data in PostgreSQL through Prisma seed data and
+serves published, approved products through the NestJS product API.
+
 ## Core Entities And Fields
 
 A product has an opaque identifier. The identifier is stable and must not

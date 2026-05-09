@@ -12,9 +12,10 @@ access products.
 The first product contract assumes a web storefront, a customer account area,
 and an admin operations area.
 
-The current MVP selects a single-owner shop model with a browser storefront,
-customer library, admin console, sandbox checkout, and browser-local state. It
-does not process real payments or deliver real secrets.
+The current MVP selects a single-owner shop model with a Next.js browser
+storefront, customer library, admin console, NestJS API, sandbox checkout, and
+Docker PostgreSQL persistence. It does not process real payments or deliver
+real secrets.
 
 ## Core Entities And Fields
 
@@ -131,4 +132,5 @@ checkout for production is not decided.
 
 Refund policy for instant digital delivery is not decided.
 
-The first MVP implementation stack is React, Vite, and TypeScript.
+The current MVP implementation stack is Next.js, NestJS, TypeScript,
+PostgreSQL, Docker Compose, and Prisma.

@@ -35,5 +35,31 @@ proposed | accepted | implemented | rejected
 
 ## Items
 
-No backlog items yet.
+## Missing Harness Capability
+
+### Title
+
+Prisma 7 seed configuration migration.
+
+### Discovered While
+
+`US-002 Next/Nest Platform` release validation.
+
+### Current Pain
+
+`npm run test:release` passes, but Prisma warns that `package.json#prisma`
+seed configuration is deprecated and will be removed in Prisma 7.
+
+### Suggested Improvement
+
+Move Prisma seed configuration to `prisma.config.ts` in a maintenance story
+before upgrading Prisma to version 7.
+
+### Risk
+
+normal
+
+### Status
+
+proposed
 
